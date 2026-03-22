@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Corpay Inc (CPAY) — TFG Investment Research</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #111;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    .report-branding {
+      font-size: 13px;
+      color: #666;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .report-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    .report-subtitle {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    /* Section 1 - Header */
+    .header-table {
+      width: 100%;
+      font-size: 15px;
+      border-collapse: collapse;
+      margin-bottom: 32px;
+    }
+    .header-table th {
+      background-color: #1a1a2e;
+      color: white;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .header-table td {
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+    }
+
+    /* Section 2 - Data Block */
+    .data-block {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    .company-snapshot {
+      flex: 0 0 280px;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .company-snapshot h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .financial-table {
+      flex: 1;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    .financial-table th {
+      background-color: #1a1a2e;
+      color: white;
+      padding: 8px 10px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .financial-table th:first-child {
+      text-align: left;
+    }
+    .financial-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #e0e0e0;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .financial-table td:first-child {
+      text-align: left;
+      font-weight: 500;
+    }
+    .financial-table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+
+    /* Section 3 - Narrative */
+    .narrative {
+      font-size: 17px;
+      line-height: 1.85;
+      max-width: 960px;
+      border-top: 2px solid #1a1a2e;
+      padding-top: 24px;
+    }
+    .narrative p {
+      margin-bottom: 20px;
+    }
+    .analyst-sig {
+      font-size: 15px;
+      color: #555;
+      margin-top: 24px;
+      font-style: italic;
+    }
+
+    .price-range-bar {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+    .price-range-bar th {
+      background-color: #1a1a2e;
+      color: white;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .price-range-bar td {
+      padding: 6px 8px;
+      text-align: center;
+      border: 1px solid #ccc;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .chart-container {
+      width: 100%;
+      height: 220px;
+      margin-bottom: 0;
+    }
+
+    .right-col {
+      flex: 1;
+      min-width: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="report-branding">The Fedeli Group — TFG Family Investment Research</div>
+  <div class="report-title">Corpay, Inc. (NYSE: CPAY)</div>
+  <div class="report-subtitle">Corporate Payments &amp; Spend Management | S&amp;P 500 | Report Date: March 22, 2026</div>
+
+  <!-- SECTION 1: HEADER TABLE -->
+  <table class="header-table">
+    <thead>
+      <tr>
+        <th>Company &amp; Ticker</th>
+        <th>Recent Price</th>
+        <th>Trailing P/E</th>
+        <th>Forward P/E</th>
+        <th>Div. Yield</th>
+        <th>Market Cap</th>
+        <th>Beta</th>
+        <th>Timeliness</th>
+        <th>Safety</th>
+        <th>Financial Strength</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Corpay, Inc. / CPAY</strong></td>
+        <td>$325.00</td>
+        <td>21.6x</td>
+        <td>12.5x</td>
+        <td>None</td>
+        <td>~$22.8B</td>
+        <td>0.86</td>
+        <td>2</td>
+        <td>3</td>
+        <td>B+</td>
+      </tr>
+      <tr>
+        <td colspan="10" style="padding:0; border:none;">
+          <table style="width:100%; border-collapse:collapse;">
+            <tr>
+              <td style="width:25%; background:#fff; border:1px solid #ccc; padding:10px 12px;">
+                EV/EBITDA (TTM)<br><strong>~11.2x</strong>
+              </td>
+              <td style="width:25%; background:#fff; border:1px solid #ccc; padding:10px 12px;">
+                EV/EBITDA +1 Yr (E)<br><strong>~9.8x</strong>
+              </td>
+              <td style="width:25%; background:#fff; border:1px solid #ccc; padding:10px 12px;">
+                EV/EBITDA +2 Yr (E)<br><strong>~8.5x</strong>
+              </td>
+              <td style="width:25%; background:#fff; border:1px solid #ccc; padding:10px 12px;">
+                PEG Ratio<br><strong>0.82x</strong>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 2: DATA BLOCK -->
+  <div class="data-block">
+
+    <!-- LEFT: Company Snapshot -->
+    <div class="company-snapshot">
+      <h2>Company Snapshot</h2>
+      <p>Corpay (formerly FLEETCOR Technologies, rebranded March 2024) is a global B2B payments platform helping enterprises manage and control spending across four segments: Corporate Payments (AP automation, virtual cards, cross-border FX), Vehicle Payments (fleet fuel/tolls/parking), Lodging Payments (workforce travel), and Other (Brazil prepaid). The company generated $4.53 billion in revenue in FY2025, with Corporate Payments now its fastest-growing engine at ~16–20% organic rates and targeting roughly 40% of total revenue by end-2026. Corpay competes against Fleetcor legacy peers, WEX, and enterprise software players encroaching from ERP systems, but maintains differentiated network economics through embedded controls, issuer/acquirer relationships, and multi-rail payment infrastructure. Key risks include fuel price sensitivity in Vehicle Payments (spreads can compress), FX volatility exposure in Cross-Border, and significant leverage (~$8B total debt, ~6x net debt/EBITDA) that limits financial flexibility. On valuation, CPAY trades at approximately 11x EV/EBITDA on trailing numbers — well below its 5-year median of ~16x — reflecting continued investor skepticism around its multi-segment complexity, regulatory tail risks, and the perception that growth is more acquisition-driven than organic.</p>
+      <p>
+        <strong>HQ:</strong> Atlanta, Georgia<br>
+        <strong>CEO:</strong> Ron Clarke<br>
+        <strong>Ticker:</strong> NYSE: CPAY<br>
+        <strong>Web:</strong> corpay.com
+      </p>
+    </div>
+
+    <!-- RIGHT: Price Bar, Chart, Table -->
+    <div class="right-col">
+
+      <!-- Annual Price Range Bar -->
+      <table class="price-range-bar">
+        <thead>
+          <tr>
+            <th>2020</th>
+            <th>2021</th>
+            <th>2022</th>
+            <th>2023</th>
+            <th>2024</th>
+            <th>2025</th>
+            <th>'26 YTD</th>
+            <th>'27–'28 (E)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>H: $296<br>L: $168</td>
+            <td>H: $340<br>L: $231</td>
+            <td>H: $330<br>L: $199</td>
+            <td>H: $278<br>L: $199</td>
+            <td>H: $363<br>L: $238</td>
+            <td>H: $390<br>L: $253</td>
+            <td>H: $336<br>L: $265</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Chart -->
+      <div class="chart-container">
+        <canvas id="cpayChart"></canvas>
+      </div>
+
+      <!-- Financial Table -->
+      <table class="financial-table">
+        <thead>
+          <tr>
+            <th>Fiscal Year</th>
+            <th>2020</th>
+            <th>2021</th>
+            <th>2022</th>
+            <th>2023</th>
+            <th>2024</th>
+            <th>2025</th>
+            <th>2026 (E)</th>
+            <th>'27–'28 (E)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Revenues per Share</td><td>$37.28</td><td>$41.58</td><td>$48.01</td><td>$50.50</td><td>$55.94</td><td>$64.32</td><td>$76.42 (E)</td><td>$86–95 (E)</td></tr>
+          <tr><td>"Cash Flow" per Share</td><td>$11.10</td><td>$14.40</td><td>$16.80</td><td>$19.80</td><td>$22.80</td><td>$25.00</td><td>$30.20 (E)</td><td>$36–42 (E)</td></tr>
+          <tr><td>Earnings per Share</td><td>$9.22</td><td>$12.05</td><td>$14.35</td><td>$13.42</td><td>$14.29</td><td>$15.03</td><td>$17.50 (E)</td><td>$21–25 (E)</td></tr>
+          <tr><td>Dist. Decl'd per Share</td><td>None</td><td>None</td><td>None</td><td>None</td><td>None</td><td>None</td><td>None (E)</td><td>None (E)</td></tr>
+          <tr><td>Cap'l Spending per Share</td><td>$2.35</td><td>$2.60</td><td>$3.05</td><td>$3.40</td><td>$3.85</td><td>$4.10</td><td>$4.50 (E)</td><td>$5.00 (E)</td></tr>
+          <tr><td>Book Value per Share</td><td>$29.10</td><td>$36.20</td><td>$29.80</td><td>$28.60</td><td>$31.40</td><td>$33.50</td><td>$42.00 (E)</td><td>$52–60 (E)</td></tr>
+          <tr><td>Shares/Units Outstanding (M)</td><td>87.5</td><td>84.9</td><td>81.8</td><td>74.4</td><td>71.0</td><td>70.4</td><td>69.5 (E)</td><td>67–69 (E)</td></tr>
+          <tr><td>Avg Ann'l P/E Ratio</td><td>23.3x</td><td>22.8x</td><td>17.2x</td><td>18.5x</td><td>20.8x</td><td>21.1x</td><td>18.6x (E)</td><td>14–16x (E)</td></tr>
+          <tr><td>Relative P/E Ratio</td><td>1.19</td><td>1.12</td><td>0.95</td><td>0.92</td><td>0.98</td><td>1.02</td><td>0.95 (E)</td><td>0.85–0.90 (E)</td></tr>
+          <tr><td>Avg Ann'l Dist. Yield</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>— (E)</td><td>— (E)</td></tr>
+          <tr><td>Revenues ($mill)</td><td>$2,391</td><td>$2,830</td><td>$3,355</td><td>$3,757</td><td>$3,975</td><td>$4,528</td><td>$5,265 (E)</td><td>$6,000–6,600 (E)</td></tr>
+          <tr><td>Operating Margin (%)</td><td>38.2%</td><td>40.5%</td><td>43.1%</td><td>44.8%</td><td>45.8%</td><td>46.5%</td><td>48.0% (E)</td><td>50–52% (E)</td></tr>
+          <tr><td>Depreciation ($mill)</td><td>$268</td><td>$290</td><td>$318</td><td>$340</td><td>$340</td><td>$370</td><td>$395 (E)</td><td>$420–440 (E)</td></tr>
+          <tr><td>Net Profit ($mill)</td><td>$805</td><td>$1,023</td><td>$1,175</td><td>$998</td><td>$1,015</td><td>$1,058</td><td>$1,215 (E)</td><td>$1,430–1,680 (E)</td></tr>
+          <tr><td>Income Tax Rate (%)</td><td>19.5%</td><td>20.4%</td><td>21.2%</td><td>21.5%</td><td>20.8%</td><td>21.8%</td><td>22.0% (E)</td><td>22–23% (E)</td></tr>
+          <tr><td>Net Profit Margin (%)</td><td>33.7%</td><td>36.1%</td><td>35.0%</td><td>26.6%</td><td>25.5%</td><td>23.4%</td><td>23.1% (E)</td><td>23–25% (E)</td></tr>
+          <tr><td>Working Cap'l ($mill)</td><td>$540</td><td>$620</td><td>$480</td><td>$390</td><td>$350</td><td>$410</td><td>$450 (E)</td><td>$500–560 (E)</td></tr>
+          <tr><td>Long-Term Debt ($mill)</td><td>$5,120</td><td>$5,340</td><td>$6,870</td><td>$7,440</td><td>$7,680</td><td>$7,900</td><td>$7,500 (E)</td><td>$6,500–7,000 (E)</td></tr>
+          <tr><td>Shareholders' Capital ($mill)</td><td>$2,546</td><td>$3,073</td><td>$2,438</td><td>$2,128</td><td>$2,230</td><td>$2,358</td><td>$2,919 (E)</td><td>$3,500–4,100 (E)</td></tr>
+          <tr><td>Return on Total Cap'l (%)</td><td>10.4%</td><td>11.8%</td><td>11.5%</td><td>9.9%</td><td>10.2%</td><td>10.1%</td><td>11.5% (E)</td><td>13–15% (E)</td></tr>
+          <tr><td>Return on Shareholders' Cap'l (%)</td><td>31.6%</td><td>33.3%</td><td>48.2%</td><td>46.9%</td><td>45.5%</td><td>44.9%</td><td>41.6% (E)</td><td>40–44% (E)</td></tr>
+          <tr><td>Retained to Shareholders' Cap'l (%)</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100% (E)</td><td>100% (E)</td></tr>
+          <tr><td>All Dist. to Net Profit (%)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>— (E)</td><td>— (E)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 3: NARRATIVE -->
+  <div class="narrative">
+    <p>Corpay capped 2025 with its strongest quarterly results in company history — Q4 revenue of $1.25 billion grew 21% year over year, with adjusted EPS of $6.04 representing 13% growth (or 20% at a constant tax rate). The headline numbers, however, deserve scrutiny. A meaningful portion of Q4's revenue beat traced to outperformance in Cross-Border and the newly acquired Alpha Group, both of which carry lower margin profiles than the core domestic fleet business. GAAP net income grew only 7–8% for the full year versus 12–14% on an adjusted basis, underscoring the continued divergence between what the company is earning and what it is reporting — a persistent feature of Corpay's financials that requires investors to accept significant non-GAAP adjustments covering amortization of acquired intangibles, stock-based compensation, and integration costs. Full-year free cash flow came in at $1.5 billion, a genuine positive that validates the quality of underlying earnings. The 29% increase in new sales bookings and 92% revenue retention rate are the two most important leading indicators in the model, and both strengthened sequentially — suggesting the organic growth flywheel is accelerating, not decelerating, as the bull case requires.</p>
+
+    <p>The 2026 setup is unusually legible by Corpay standards. Management guided to $5.265 billion in revenue (up 16%) and $26 in adjusted EPS (up 22%), both above Street consensus at issuance. The most important driver is the convergence of three compounding forces: continued organic growth in Corporate Payments (~17–19% expected), $75 million in identified cost savings (~$50M already executed), and the EPS accretion from AvidXchange and Alpha (~$1 combined per Corpay's own math). The strategic partnership with Mastercard — which invested $300 million in Corpay's cross-border unit at a $13 billion valuation for that segment alone — is the most underappreciated development in the story. If Mastercard's FI distribution network opens meaningful new commercial card volume for Corpay, the cross-border segment could become a second high-growth engine alongside Corporate Payments. The risks to the base case are specific and material: guidance explicitly assumes $2.90/gallon U.S. fuel prices (any significant deflation impresses on Vehicle Payments spreads), flat FX rates (real-world volatility introduces noise), and no impact from new acquisitions. With ~6x net leverage and $8 billion in debt, any macroeconomic deterioration that pressures free cash flow would constrain the buyback program that has been a consistent EPS booster — the company repurchased $500M in Q4 alone.</p>
+
+    <p>The variant perception case on CPAY is not about whether the company can execute — it demonstrably can. The real question is multiple re-rating: does the market eventually accord Corpay a payment-software valuation (~15–18x EV/EBITDA) rather than the legacy-fleet-card discount (~11x) it currently trades at? The bear case is that CPAY's complexity — four segments, heavy M&A, significant FX exposure, and a fleet business structurally pressured by EV adoption — permanently warrants a conglomerate discount. The bull case is that Corporate Payments reaches 50% of total revenue by 2027–28, reclassifying CPAY as a pure-play B2B payments platform and triggering a 400–600 bps multiple re-rating that alone implies $430–500 per share. At ~$325, the stock offers roughly 12x forward EV/EBITDA and 12.5x forward adjusted PE — compelling multiples for a business compounding revenue at 10–12% organically and earnings faster. The single condition that would force a reassessment of the bull case: if FY2026 organic revenue growth disappoints consensus (9–11%) due to macro headwinds or Vehicle Payments spread compression, suggesting that reported growth is M&A-dependent and the underlying business is decelerating. Rating: <strong>BUY</strong>. Price target: <strong>$400</strong> (15x forward EV/EBITDA on ~$2.7B 2026E EBITDA, ~15x forward adjusted EPS of $26).</p>
+
+    <p class="analyst-sig">TFG Family Investment Research | Report Date: March 22, 2026 | Next Expected Earnings: ~May 6, 2026 (Q1 2026)</p>
+  </div>
+
+  <script>
+    const years = ['2020','2021','2022','2023','2024','2025','2026(E)','2027-28(E)'];
+    const epsData = [9.22, 12.05, 14.35, 13.42, 14.29, 15.03, null, null];
+    const epsEst  = [null, null, null, null, null, null, 17.50, 23.00];
+    const relPE   = [1.19, 1.12, 0.95, 0.92, 0.98, 1.02, null, null];
+    const relPEEst= [null, null, null, null, null, null, 0.95, 0.87];
+
+    const ctx = document.getElementById('cpayChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: years,
+        datasets: [
+          {
+            label: 'EPS ($) — Actual',
+            data: epsData,
+            backgroundColor: '#1a1a2e',
+            yAxisID: 'yLeft',
+            order: 2
+          },
+          {
+            label: 'EPS ($) — Estimate',
+            data: epsEst,
+            backgroundColor: '#7f8fa6',
+            yAxisID: 'yLeft',
+            order: 2
+          },
+          {
+            label: 'Relative P/E — Actual',
+            data: relPE,
+            type: 'line',
+            borderColor: '#c0392b',
+            borderWidth: 2,
+            pointRadius: 3,
+            fill: false,
+            tension: 0.3,
+            yAxisID: 'yRight',
+            order: 1
+          },
+          {
+            label: 'Relative P/E — Estimate',
+            data: relPEEst,
+            type: 'line',
+            borderColor: '#c0392b',
+            borderWidth: 2,
+            borderDash: [5,4],
+            pointRadius: 3,
+            fill: false,
+            tension: 0.3,
+            yAxisID: 'yRight',
+            order: 1
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top', labels: { font: { size: 11 } } }
+        },
+        scales: {
+          yLeft: {
+            type: 'linear',
+            position: 'left',
+            title: { display: true, text: 'EPS ($)', font: { size: 11 } },
+            grid: { color: '#eee' }
+          },
+          yRight: {
+            type: 'linear',
+            position: 'right',
+            title: { display: true, text: 'Relative P/E', font: { size: 11 } },
+            grid: { drawOnChartArea: false },
+            min: 0.6,
+            max: 1.5
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
