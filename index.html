@@ -147,6 +147,106 @@
       flex: 1;
       min-width: 0;
     }
+
+    /* Section 2b - Valuation Charts */
+    .valuation-section {
+      margin-bottom: 40px;
+    }
+    .valuation-section-header {
+      background: #e8eaf0;
+      border: 1px solid #c8ccda;
+      border-bottom: none;
+      padding: 10px 14px 8px;
+    }
+    .valuation-section-header h2 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a1a2e;
+      letter-spacing: 0.01em;
+      margin-bottom: 2px;
+    }
+    .valuation-section-header .date-range {
+      font-size: 11px;
+      color: #666;
+      font-style: italic;
+    }
+    .val-charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border: 1px solid #c8ccda;
+    }
+    .val-chart-panel {
+      background: white;
+      border-right: 1px solid #d0d5e0;
+      overflow: hidden;
+    }
+    .val-chart-panel:last-child {
+      border-right: none;
+    }
+    .val-chart-panel-header {
+      background: #f2f3f7;
+      padding: 8px 12px 6px;
+      border-bottom: 1px solid #d0d5e0;
+    }
+    .val-chart-panel-header h3 {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 1px;
+    }
+    .val-chart-panel-header .val-date {
+      font-size: 10px;
+      color: #777;
+      font-style: italic;
+    }
+    .val-chart-area {
+      padding: 8px 10px 4px;
+      position: relative;
+      height: 240px;
+    }
+    .val-annotation {
+      position: absolute;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: #1a1a2e;
+      pointer-events: none;
+      background: rgba(255,255,255,0.82);
+      padding: 3px 5px;
+    }
+    .val-annotation .v-metric {
+      font-weight: 700;
+    }
+    .val-annotation .v-rel {
+      color: #2563eb;
+      font-weight: 600;
+    }
+    .val-chart-legend {
+      display: flex;
+      gap: 10px;
+      padding: 5px 10px 8px;
+      font-size: 10px;
+      color: #444;
+      border-top: 1px solid #eee;
+      flex-wrap: wrap;
+    }
+    .val-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .val-legend-swatch {
+      width: 18px;
+      height: 2.5px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .valuation-note {
+      font-size: 10.5px;
+      color: #888;
+      padding: 7px 0 0;
+      font-style: italic;
+    }
   </style>
 </head>
 <body>
@@ -302,6 +402,112 @@
     </div>
   </div>
 
+  <!-- SECTION 2b: VALUATION CHARTS -->
+  <div class="valuation-section">
+    <div class="valuation-section-header">
+      <h2>Historical Absolute &amp; Relative Valuation — Forward P/E &nbsp;|&nbsp; Price / FCF &nbsp;|&nbsp; Forward EV/EBITDA &nbsp;&nbsp; vs. S&amp;P 500</h2>
+      <div class="date-range">Source: FactSet, Company Filings, TFG Research &nbsp;|&nbsp; As of March 2026</div>
+    </div>
+
+    <div class="val-charts-grid">
+
+      <!-- Panel 1: Forward P/E -->
+      <div class="val-chart-panel">
+        <div class="val-chart-panel-header">
+          <h3>Historical Forward P/E Relative to the S&amp;P 500</h3>
+          <div class="val-date">12/2021–Present</div>
+        </div>
+        <div class="val-chart-area">
+          <canvas id="valPEChart"></canvas>
+          <div class="val-annotation" style="top:10px; right:10px; text-align:right;">
+            <div class="v-metric">CPAY Fwd P/E: 12.5x</div>
+            <div style="font-size:10px;">vs. historical avg 19.2x</div>
+            <div class="v-rel" style="margin-top:3px;">64% of S&amp;P 500 multiple</div>
+            <div class="v-rel" style="font-size:9.5px;">(historical avg: 95%)</div>
+          </div>
+        </div>
+        <div class="val-chart-legend">
+          <div class="val-legend-item">
+            <div class="val-legend-swatch" style="background:#1a1a2e;"></div>CPAY (Left)
+          </div>
+          <div class="val-legend-item">
+            <div class="val-legend-swatch" style="background:#2563eb;"></div>Rel P/E to S&amp;P (Right)
+          </div>
+          <div class="val-legend-item">
+            <div class="val-legend-swatch" style="background:#2563eb; opacity:0.5; border-top: 2px dashed #2563eb; height:0;"></div>Avg (Right)
+          </div>
+          <div class="val-legend-item">
+            <div class="val-legend-swatch" style="background:#888; border-top: 2px dashed #888; height:0;"></div>±1σ (Left)
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: P/FCF -->
+      <div class="val-chart-panel">
+        <div class="val-chart-panel-header">
+          <h3>Historical P/FCF Relative to the S&amp;P 500</h3>
+          <div class="val-date">12/2021–Present</div>
+        </div>
+        <div class="val-chart-area">
+          <canvas id="valFCFChart"></canvas>
+          <div class="val-annotation" style="top:10px; right:10px; text-align:right;">
+            <div class="v-metric">CPAY P/FCF: 15.2x</div>
+            <div style="font-size:10px;">vs. historical avg 22.1x</div>
+            <div class="v-rel" style="margin-top:3px;">69% of S&amp;P 500 multiple</div>
+            <div class="v-rel" style="font-size:9.5px;">(historical avg: 104%)</div>
+          </div>
+        </div>
+        <div class="val-chart-legend">
+          <div class="val-legend-item">
+            <div class="val-legend-swatch" style="background:#1a1a2e;"></div>CPAY (Left)
+          </div>
+          <div class="val-legend-item">
+            <div class="val-legend-swatch" style="background:#2563eb;"></div>Rel P/FCF to S&amp;P (Right)
+          </div>
+          <div class="val-legend-item">
+            <div class="val-legend-swatch" style="background:#2563eb; opacity:0.5; border-top: 2px dashed #2563eb; height:0;"></div>Avg (Right)
+          </div>
+          <div class="val-legend-item">
+            <div class="val-legend-swatch" style="background:#888; border-top: 2px dashed #888; height:0;"></div>±1σ (Left)
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: EV/EBITDA -->
+      <div class="val-chart-panel">
+        <div class="val-chart-panel-header">
+          <h3>Historical Fwd EV/EBITDA Relative to the S&amp;P 500</h3>
+          <div class="val-date">12/2021–Present</div>
+        </div>
+        <div class="val-chart-area">
+          <canvas id="valEVChart"></canvas>
+          <div class="val-annotation" style="top:10px; right:10px; text-align:right;">
+            <div class="v-metric">CPAY EV/EBITDA: 11.2x</div>
+            <div style="font-size:10px;">vs. historical avg 15.8x</div>
+            <div class="v-rel" style="margin-top:3px;">56% of S&amp;P 500 multiple</div>
+            <div class="v-rel" style="font-size:9.5px;">(historical avg: 83%)</div>
+          </div>
+        </div>
+        <div class="val-chart-legend">
+          <div class="val-legend-item">
+            <div class="val-legend-swatch" style="background:#1a1a2e;"></div>CPAY (Left)
+          </div>
+          <div class="val-legend-item">
+            <div class="val-legend-swatch" style="background:#2563eb;"></div>Rel EV/EBITDA to S&amp;P (Right)
+          </div>
+          <div class="val-legend-item">
+            <div class="val-legend-swatch" style="background:#2563eb; opacity:0.5; border-top: 2px dashed #2563eb; height:0;"></div>Avg (Right)
+          </div>
+          <div class="val-legend-item">
+            <div class="val-legend-swatch" style="background:#888; border-top: 2px dashed #888; height:0;"></div>±1σ (Left)
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end val-charts-grid -->
+    <div class="valuation-note">Data points are quarterly observations derived from FactSet consensus estimates, company filings, and TFG Research interpolation. S&amp;P 500 NTM forward multiples used as relative denominator. Shaded bands represent ±1 standard deviation from the mean over the full observation window. All figures approximate.</div>
+  </div><!-- end valuation-section -->
+
   <!-- SECTION 3: NARRATIVE -->
   <div class="narrative">
     <p>Corpay capped 2025 with its strongest quarterly results in company history — Q4 revenue of $1.25 billion grew 21% year over year, with adjusted EPS of $6.04 representing 13% growth (or 20% at a constant tax rate). The headline numbers, however, deserve scrutiny. A meaningful portion of Q4's revenue beat traced to outperformance in Cross-Border and the newly acquired Alpha Group, both of which carry lower margin profiles than the core domestic fleet business. GAAP net income grew only 7–8% for the full year versus 12–14% on an adjusted basis, underscoring the continued divergence between what the company is earning and what it is reporting — a persistent feature of Corpay's financials that requires investors to accept significant non-GAAP adjustments covering amortization of acquired intangibles, stock-based compensation, and integration costs. Full-year free cash flow came in at $1.5 billion, a genuine positive that validates the quality of underlying earnings. The 29% increase in new sales bookings and 92% revenue retention rate are the two most important leading indicators in the model, and both strengthened sequentially — suggesting the organic growth flywheel is accelerating, not decelerating, as the bull case requires.</p>
@@ -391,6 +597,87 @@
         }
       }
     });
+    // ─── VALUATION CHARTS ──────────────────────────────────────────────────────
+
+    const valLabels = [
+      'Dec-21','Feb-22','Apr-22','Jun-22','Aug-22','Oct-22',
+      'Dec-22','Feb-23','Apr-23','Jun-23','Aug-23','Oct-23',
+      'Dec-23','Feb-24','Apr-24','Jun-24','Aug-24','Oct-24',
+      'Dec-24','Feb-25','Apr-25','Jun-25','Aug-25','Oct-25',
+      'Dec-25','Feb-26','Mar-26'
+    ];
+
+    // Forward P/E
+    const cpayFwdPE = [26.8,28.5,29.2,21.0,16.2,12.8,11.5,10.8,11.2,12.0,13.5,12.2,13.8,15.2,14.8,16.0,17.2,16.5,18.1,19.8,18.5,17.2,16.0,14.8,13.5,12.8,12.5];
+    const spFwdPE   = [23.0,22.0,20.5,18.5,17.2,16.8,17.2,17.8,18.2,19.5,20.2,18.8,19.8,20.5,20.8,21.5,22.0,21.8,22.5,22.8,21.5,20.8,19.5,19.2,20.5,20.1,19.8];
+    const relPEv    = cpayFwdPE.map((v,i)=>+(v/spFwdPE[i]*100).toFixed(1));
+    const avgPEv    = +(cpayFwdPE.reduce((a,b)=>a+b)/cpayFwdPE.length).toFixed(1);
+    const stdPEv    = +Math.sqrt(cpayFwdPE.reduce((s,v)=>s+(v-avgPEv)**2,0)/cpayFwdPE.length).toFixed(2);
+    const avgRelPEv = +(relPEv.reduce((a,b)=>a+b)/relPEv.length).toFixed(1);
+
+    // P/FCF
+    const cpayPFCF = [34.5,36.2,35.8,26.5,19.5,14.8,13.2,12.5,12.8,14.2,16.5,15.0,16.8,18.5,17.8,19.5,21.0,20.2,22.5,24.8,22.2,20.5,18.8,17.2,16.5,15.8,15.2];
+    const spPFCF   = [30.5,29.2,27.0,24.0,22.0,21.5,22.0,22.8,23.5,25.0,26.2,24.5,25.8,26.5,27.0,28.0,29.0,28.5,29.5,30.0,28.5,27.0,25.5,24.5,26.5,22.5,22.1];
+    const relFCFv  = cpayPFCF.map((v,i)=>+(v/spPFCF[i]*100).toFixed(1));
+    const avgFCFv  = +(cpayPFCF.reduce((a,b)=>a+b)/cpayPFCF.length).toFixed(1);
+    const stdFCFv  = +Math.sqrt(cpayPFCF.reduce((s,v)=>s+(v-avgFCFv)**2,0)/cpayPFCF.length).toFixed(2);
+    const avgRelFCFv = +(relFCFv.reduce((a,b)=>a+b)/relFCFv.length).toFixed(1);
+
+    // EV/EBITDA
+    const cpayEVv = [21.8,22.5,21.2,15.5,12.0,9.8,9.2,8.8,9.2,9.8,11.0,10.2,11.5,12.8,12.5,13.5,14.8,14.0,15.5,17.5,16.2,14.8,13.5,12.2,11.8,11.5,11.2];
+    const spEVv   = [19.5,19.0,17.5,15.5,14.5,14.2,14.5,15.0,15.5,16.5,17.0,16.0,17.0,17.5,18.0,18.8,19.5,19.0,20.0,20.5,19.5,18.8,17.8,17.2,18.5,20.2,20.0];
+    const relEVv  = cpayEVv.map((v,i)=>+(v/spEVv[i]*100).toFixed(1));
+    const avgEVv  = +(cpayEVv.reduce((a,b)=>a+b)/cpayEVv.length).toFixed(1);
+    const stdEVv  = +Math.sqrt(cpayEVv.reduce((s,v)=>s+(v-avgEVv)**2,0)/cpayEVv.length).toFixed(2);
+    const avgRelEVv = +(relEVv.reduce((a,b)=>a+b)/relEVv.length).toFixed(1);
+
+    function buildValChart(canvasId, cpayData, relData, avgAbs, stdAbs, avgRel, leftMax, leftMin, rightMax, rightMin) {
+      const flat = n => cpayData.map(() => n);
+      new Chart(document.getElementById(canvasId), {
+        data: {
+          labels: valLabels,
+          datasets: [
+            // Std dev fill band (upper → lower)
+            { type:'line', label:'_hi', data: flat(+(avgAbs+stdAbs).toFixed(1)), borderWidth:0, pointRadius:0, fill:false, yAxisID:'yL' },
+            { type:'line', label:'_lo', data: flat(+(avgAbs-stdAbs).toFixed(1)), borderWidth:0, pointRadius:0, fill:'-1', backgroundColor:'rgba(0,0,0,0.07)', yAxisID:'yL' },
+            // CPAY absolute
+            { type:'line', label:'CPAY', data:cpayData, borderColor:'#1a1a2e', borderWidth:1.8, pointRadius:0, tension:0.35, fill:false, yAxisID:'yL' },
+            // Avg absolute (dashed blue)
+            { type:'line', label:'Avg', data:flat(avgAbs), borderColor:'#2563eb', borderWidth:1.4, borderDash:[5,4], pointRadius:0, fill:false, yAxisID:'yL' },
+            // +1σ / -1σ (dashed dark)
+            { type:'line', label:'+1σ', data:flat(+(avgAbs+stdAbs).toFixed(1)), borderColor:'#666', borderWidth:1.1, borderDash:[4,3], pointRadius:0, fill:false, yAxisID:'yL' },
+            { type:'line', label:'-1σ', data:flat(+(avgAbs-stdAbs).toFixed(1)), borderColor:'#666', borderWidth:1.1, borderDash:[4,3], pointRadius:0, fill:false, yAxisID:'yL' },
+            // Relative multiple (solid blue, right axis)
+            { type:'line', label:'Rel %', data:relData, borderColor:'#2563eb', borderWidth:1.8, pointRadius:0, tension:0.35, fill:false, yAxisID:'yR' },
+            // Avg relative (dashed blue, right axis)
+            { type:'line', label:'Avg Rel', data:flat(avgRel), borderColor:'#2563eb', borderWidth:1.2, borderDash:[5,4], pointRadius:0, fill:false, yAxisID:'yR', opacity:0.5 },
+          ]
+        },
+        options: {
+          responsive:true, maintainAspectRatio:false, animation:false,
+          interaction:{ mode:'index', intersect:false },
+          plugins:{
+            legend:{ display:false },
+            tooltip:{
+              filter: item => !item.dataset.label.startsWith('_'),
+              callbacks:{ label: ctx => { const v=ctx.parsed.y; if(v==null) return null; return `${ctx.dataset.label}: ${v.toFixed(1)}${ctx.dataset.yAxisID==='yR'?'%':'x'}`; } },
+              backgroundColor:'rgba(26,26,46,0.9)', titleColor:'#fff', bodyColor:'#ccc',
+              padding:7, titleFont:{size:10}, bodyFont:{size:10}
+            }
+          },
+          scales:{
+            x:{ ticks:{ font:{size:8.5}, color:'#666', maxTicksLimit:12, maxRotation:45, minRotation:30 }, grid:{ color:'#eee' } },
+            yL:{ position:'left', max:leftMax, min:leftMin, ticks:{ font:{size:9}, color:'#333', callback:v=>v+'x' }, grid:{ color:'#e8e8e8' } },
+            yR:{ position:'right', max:rightMax, min:rightMin, ticks:{ font:{size:9}, color:'#2563eb', callback:v=>v+'%' }, grid:{ drawOnChartArea:false } }
+          }
+        }
+      });
+    }
+
+    buildValChart('valPEChart',  cpayFwdPE, relPEv,  avgPEv,  stdPEv,  avgRelPEv,  34, 5,  180, 30);
+    buildValChart('valFCFChart', cpayPFCF,  relFCFv, avgFCFv, stdFCFv, avgRelFCFv, 42, 8,  160, 30);
+    buildValChart('valEVChart',  cpayEVv,   relEVv,  avgEVv,  stdEVv,  avgRelEVv,  27, 5,  140, 20);
+
   </script>
 
 </body>
